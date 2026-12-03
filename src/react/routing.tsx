@@ -154,8 +154,7 @@ export const SubRouter = <IGlobals,>(props: ISubRouterProps<IGlobals>): React.Re
 export interface ISubRouterOutletProps {
 }
 
-// eslint-disable-next-line unused-imports/no-unused-vars
-export function SubRouterOutlet(props: ISubRouterOutletProps): React.ReactElement {
+export function SubRouterOutlet(_props: ISubRouterOutletProps): React.ReactElement {
   return (
     <Outlet />
   );
