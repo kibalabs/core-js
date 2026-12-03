@@ -15,7 +15,7 @@ export const useEventListener = (element: HTMLElement | Document | Window | null
       const eventListener = (event: Event): void => savedHandler.current(event);
       element.addEventListener(eventName, eventListener);
       // TODO(krishan711): figure out why this lint disable is needed!
-      // eslint-disable-next-line consistent-return
+      // eslint-disable-next-line eslint-js/consistent-return
       return (): void => {
         element.removeEventListener(eventName, eventListener);
       };
