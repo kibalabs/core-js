@@ -97,7 +97,9 @@ export function AppKitSync(props: IAppKitSyncProps): React.ReactElement | null {
       const chainIdHex = await browserProvider.send('eth_chainId', []);
       props.setWeb3ChainId(Number(chainIdHex));
     };
-    syncAccount();
+    syncAccount().catch((error: unknown): void => {
+      console.error('Failed to sync reown account:', error);
+    });
   }, [appKitAccount?.isConnected, appKitAccount?.address, appKitProviderResult?.walletProvider, props]);
 
   return null;

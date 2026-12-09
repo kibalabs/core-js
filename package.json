@@ -46,7 +46,7 @@
   },
   "devDependencies": {
     "@base-org/account": "2.6.0",
-    "@kibalabs/build": "0.14.2-next.24",
+    "@kibalabs/build": "0.14.2-next.27",
     "@reown/appkit": "2.0.0",
     "@reown/appkit-adapter-ethers": "2.0.0",
     "@safe-global/safe-apps-provider": "0.18.6",
