@@ -12,7 +12,10 @@ export interface Navigator {
 export const useNavigator = (): Navigator => {
   const reactNavigate = useNavigate();
   const navigateTo = React.useCallback((target: string, shouldReplace?: boolean): void => {
-    reactNavigate(target, { replace: shouldReplace, state: undefined });
+    const navigationPromise = reactNavigate(target, { replace: shouldReplace, state: undefined });
+    navigationPromise?.then(undefined, (error: unknown): void => {
+      console.error('Failed to navigate:', error);
+    });
   }, [reactNavigate]);
   return {
     navigateTo,

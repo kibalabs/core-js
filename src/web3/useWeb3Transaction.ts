@@ -90,7 +90,7 @@ export const useWeb3Transaction = (abi?: Web3ContractInterface): [Web3Transactio
   }, [transactionPromise, abi]);
 
   React.useEffect((): void => {
-    waitForTransactionPromise();
+    void waitForTransactionPromise();
   }, [waitForTransactionPromise]);
 
   const waitForTransaction = React.useCallback(async (): Promise<void> => {
@@ -109,7 +109,7 @@ export const useWeb3Transaction = (abi?: Web3ContractInterface): [Web3Transactio
   }, [transaction, abi]);
 
   React.useEffect((): void => {
-    waitForTransaction();
+    void waitForTransaction();
   }, [waitForTransaction]);
 
   return [

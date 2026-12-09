@@ -216,7 +216,7 @@ function SafeSync(props: ISafeSyncProps): React.ReactElement | null {
         // Not running inside Safe — this is expected for normal browser access
       }
     };
-    detectSafe();
+    void detectSafe();
   }, [props]);
 
   return null;
@@ -333,7 +333,9 @@ export function Web3AccountControlProvider(props: IWeb3AccountControlProviderPro
   };
 
   useInitialization((): void => {
-    loadWeb3();
+    loadWeb3().catch((error: unknown): void => {
+      console.error('Failed to load web3:', error);
+    });
   });
 
   const autoReconnectBaseProvider = React.useCallback(async (): Promise<boolean> => {
@@ -413,7 +415,9 @@ export function Web3AccountControlProvider(props: IWeb3AccountControlProviderPro
   }, [providers, props.localStorageClient, eip1193Provider, autoReconnectBaseProvider]);
 
   React.useEffect((): void => {
-    autoReconnectProvider();
+    autoReconnectProvider().catch((error: unknown): void => {
+      console.error('Failed to reconnect web3 provider:', error);
+    });
   }, [autoReconnectProvider]);
 
   const onWeb3AccountsChanged = React.useCallback(async (web3AccountAddresses: string[]): Promise<void> => {
@@ -448,13 +452,17 @@ export function Web3AccountControlProvider(props: IWeb3AccountControlProviderPro
       return;
     }
     const newWeb3AccountAddresses = await web3.send('eth_accounts', []);
-    onWeb3AccountsChanged(newWeb3AccountAddresses);
+    onWeb3AccountsChanged(newWeb3AccountAddresses).catch((error: unknown): void => {
+      console.error('Failed to handle web3 account changes:', error);
+    });
     const newChainId = await web3.send('eth_chainId', []);
     setWeb3ChainId(Number(newChainId));
   }, [web3, onWeb3AccountsChanged]);
 
   React.useEffect((): void => {
-    loadWeb3Accounts();
+    loadWeb3Accounts().catch((error: unknown): void => {
+      console.error('Failed to load web3 accounts:', error);
+    });
   }, [loadWeb3Accounts]);
 
   const onChainChanged = React.useCallback(async (newChainIdHex: string): Promise<void> => {
@@ -483,7 +491,9 @@ export function Web3AccountControlProvider(props: IWeb3AccountControlProviderPro
   }, [eip1193Provider, onWeb3AccountsChanged, onChainChanged]);
 
   React.useEffect((): void => {
-    monitorWeb3AccountChanges();
+    monitorWeb3AccountChanges().catch((error: unknown): void => {
+      console.error('Failed to monitor web3 account changes:', error);
+    });
   }, [monitorWeb3AccountChanges]);
 
   const onLinkWeb3AccountsClicked = React.useCallback(async (): Promise<boolean> => {
@@ -508,7 +518,7 @@ export function Web3AccountControlProvider(props: IWeb3AccountControlProviderPro
   React.useEffect((): void => {
     if (isWaitingToLinkAccount && web3) {
       setIsWaitingToLinkAccount(false);
-      onLinkWeb3AccountsClicked();
+      void onLinkWeb3AccountsClicked();
     }
   }, [isWaitingToLinkAccount, web3, onLinkWeb3AccountsClicked]);
 

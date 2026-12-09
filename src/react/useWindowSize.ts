@@ -1,6 +1,7 @@
 import React from 'react';
 
-import { useEventListener, useInitialization } from '.';
+import { useEventListener } from './useEventListener';
+import { useInitialization } from './useInitialization';
 
 export type WindowSize = {
   width: number;
