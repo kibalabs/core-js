@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 
 ### Changed
 - [PATCH] Updated `@kibalabs/build` to 0.14.2-next.27 and fixed the new floating-promise and import-cycle lint findings
+- [PATCH] Updated `@kibalabs/build` to 0.15.1 and fixed its new lint findings (a redundant `| undefined` on optional parameters and an `await` on `URL.createObjectURL`)
 
 - [MINOR] `@kibalabs/core/web3` loads reown and the base account sdk (most of an app's web3 code) only when they're needed: when restoring a session that uses them, when they're used to log in, or in the background once no account was restored. `web3Initialize` no longer creates the reown AppKit straight away and `useIsReownInitialized` means reown has been configured
 

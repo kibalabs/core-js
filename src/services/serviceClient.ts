@@ -33,8 +33,8 @@ export class ServiceClient {
   protected makeRequest = async <ResponseType extends ResponseData>(
     method: RestMethod,
     path: string,
-    request?: RequestData | undefined,
-    responseClass?: ResponseDataClass<ResponseType> | undefined,
+    request?: RequestData,
+    responseClass?: ResponseDataClass<ResponseType>,
     additionalHeaders?: Record<string, string>,
   ): Promise<ResponseType> => {
     const url = `${this.baseUrl}/${path}`;
