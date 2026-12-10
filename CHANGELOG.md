@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 ## [Unreleased]
 
 ### Added
+
+### Changed
+
+### Removed
+
+## [0.8.0] - 2026-12-10
+
+### Added
 - [MAJOR] Added `@kibalabs/core/react` (all of `@kibalabs/core-react`) and `@kibalabs/core/web3` (all of `@kibalabs/web3-react`) with their libraries as optional peer dependencies
 - [MINOR] Added `@kibalabs/core/node` with `copyFileSync` and `copyDirectorySync`
 - [MINOR] Added streaming functions to Requester and ServiceClient
