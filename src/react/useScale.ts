@@ -4,13 +4,13 @@ import { Point } from './pointUtil';
 import { useEventListener } from './useEventListener';
 
 const getTouchDistance = (event: TouchEvent): number => {
-  return Math.sqrt((event.touches[0].pageX - event.touches[1].pageX) ** 2 + (event.touches[0].pageY - event.touches[1].pageY) ** 2);
+  return Math.sqrt((event.touches[0]!.pageX - event.touches[1]!.pageX) ** 2 + (event.touches[0]!.pageY - event.touches[1]!.pageY) ** 2);
 };
 
 const getTouchCenter = (event: TouchEvent): Point => {
   return {
-    x: (event.touches[0].clientX + event.touches[1].clientX) / 2.0,
-    y: (event.touches[0].clientY + event.touches[1].clientY) / 2.0,
+    x: (event.touches[0]!.clientX + event.touches[1]!.clientX) / 2.0,
+    y: (event.touches[0]!.clientY + event.touches[1]!.clientY) / 2.0,
   };
 };
 

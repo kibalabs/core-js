@@ -11,6 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 
 ### Changed
 
+- [PATCH] Replaced `date-fns-tz` with `@date-fns/tz` for date-fns v4 timezone formatting without changing `dateToString` output.
+- [PATCH] Fixed indexed accesses for `noUncheckedIndexedAccess` compatibility without changing public types.
+
 ### Removed
 
 ## [0.8.0] - 2026-12-10

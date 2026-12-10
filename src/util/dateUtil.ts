@@ -1,8 +1,8 @@
-import { addMinutes } from 'date-fns/addMinutes';
+import { tz } from '@date-fns/tz';
+import { format } from 'date-fns/format';
 import { isValid } from 'date-fns/isValid';
 import { parse } from 'date-fns/parse';
 import { parseISO } from 'date-fns/parseISO';
-import { format } from 'date-fns-tz';
 // add to package.json if needed: "jstimezonedetect": "^1.0.7"
 // import jstz from 'jstimezonedetect';
 
@@ -29,12 +29,7 @@ export const dateFromString = (dateString: string, formatString?: string): Date 
 
 // NOTE(krishan711): i really don\t know what convertToUtc was used for previously but its not used now so probably should remove it
 export const dateToString = (date: Date, formatString: string = JSON_DATE_FORMAT, convertToUtc = false): string => {
-  let finalDate = date;
-  if (convertToUtc) {
-    finalDate = addMinutes(finalDate, finalDate.getTimezoneOffset());
-  }
-  const formattedDate = format(finalDate, formatString, convertToUtc ? { timeZone: 'UTC' } : {});
-  return formattedDate;
+  return format(date, formatString, convertToUtc ? { in: tz('UTC') } : {});
 };
 
 export const isSameDay = (date1: Date, date2: Date): boolean => {
