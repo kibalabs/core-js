@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 ### Added
 
 ### Changed
+- [PATCH] Replaced `date-fns-tz` (no longer maintained) with `@date-fns/tz`. `dateToString(date, format, true)` now formats in UTC directly, which also fixes an hour shift it had around daylight saving changes
+- [PATCH] Updated `@kibalabs/build` to 0.15.2, extended its base tsconfig and fixed the type errors from `noUncheckedIndexedAccess`
 
 ### Removed
 

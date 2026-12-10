@@ -39,7 +39,7 @@ export const longFormatNumber = (value: number, fractionDigits = 2, shouldRemove
   }
   if (shouldAddCommas) {
     const parts = roundedValue.split('.');
-    const part0 = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const part0 = parts[0]!.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     roundedValue = parts.length === 1 ? part0 : `${part0}.${parts[1]}`;
   }
   return `${roundedValue.toLocaleString()}`;

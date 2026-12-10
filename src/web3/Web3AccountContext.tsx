@@ -442,7 +442,7 @@ export function Web3AccountControlProvider(props: IWeb3AccountControlProviderPro
       return;
     }
     // NOTE(krishan711): metamask only deals with one web3Account at the moment but returns an array for future compatibility
-    const linkedWeb3Account = linkedWeb3Accounts[0];
+    const linkedWeb3Account = linkedWeb3Accounts[0]!;
     const linkedWeb3AccountAddress = await linkedWeb3Account.getAddress();
     setWeb3Account({ address: linkedWeb3AccountAddress, signer: linkedWeb3Account });
   }, [web3, props.localStorageClient]);

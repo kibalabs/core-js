@@ -31,7 +31,7 @@ export const usePan = (ref: React.RefObject<HTMLElement | null>): Point => {
 
   const panTouch = React.useCallback((event: Event): void => {
     const touchEvent = event as TouchEvent;
-    const point = { x: touchEvent.touches[0].pageX, y: touchEvent.touches[0].pageY };
+    const point = { x: touchEvent.touches[0]!.pageX, y: touchEvent.touches[0]!.pageY };
     onPanned(point);
   }, [onPanned]);
 
@@ -64,7 +64,7 @@ export const usePan = (ref: React.RefObject<HTMLElement | null>): Point => {
     if (!event.target) {
       return;
     }
-    lastPointRef.current = { x: event.touches[0].pageX, y: event.touches[0].pageY };
+    lastPointRef.current = { x: event.touches[0]!.pageX, y: event.touches[0]!.pageY };
     event.target.addEventListener('touchmove', panTouch);
     event.target.addEventListener('touchend', endPanTouch);
   }, [panTouch, endPanTouch]);
